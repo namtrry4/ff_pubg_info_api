@@ -77,7 +77,8 @@ def pubg_check(uid):
         "game": "PUBG Mobile",
         "uid": uid,
         "valid": data.get("valid"),
-        "name": data.get("name")
+        "name": data.get("name"),
+        "dev" : @PoisonXT
     }
 
 
@@ -105,7 +106,8 @@ def freefire_check(uid):
             "game": "Free Fire",
             "uid": data.get("uid", uid),
             "valid": True,
-            "name": data.get("name")
+            "name": data.get("name"),
+            "DEV" : @PoisonXT
         }
 
     return {
