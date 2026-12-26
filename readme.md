@@ -334,7 +334,7 @@ Example invalid game response:
 
 💚 PROJECT DEVELOPER
 
-<div align="center">❄️ GREEN FROST API
+<div align="center">❄️ t.me/poisonxt API
 
 WINTER RAIN EDITION
 
