@@ -4,10 +4,10 @@
 
 ⚡ NEON GREEN • WINTER RAIN • FROST EDITION ⚡
 
-"Python" (https://img.shields.io/badge/Python-3.12-39ff14?style=for-the-badge&logo=python&logoColor=39ff14&labelColor=071b12)
-"FastAPI" (https://img.shields.io/badge/FastAPI-API-39ff14?style=for-the-badge&logo=fastapi&logoColor=39ff14&labelColor=071b12)
-"Vercel" (https://img.shields.io/badge/Hosted_on-Vercel-39ff14?style=for-the-badge&logo=vercel&logoColor=39ff14&labelColor=071b12)
-"License" (https://img.shields.io/badge/License-MIT-39ff14?style=for-the-badge&labelColor=071b12)
+Python(https://img.shields.io/badge/Python-3.12-39ff14?style=for-the-badge&logo=python&logoColor=39ff14&labelColor=071b12)
+FastAPI (https://img.shields.io/badge/FastAPI-API-39ff14?style=for-the-badge&logo=fastapi&logoColor=39ff14&labelColor=071b12)
+Vercel(https://img.shields.io/badge/Hosted_on-Vercel-39ff14?style=for-the-badge&logo=vercel&logoColor=39ff14&labelColor=071b12)
+License(https://img.shields.io/badge/License-MIT-39ff14?style=for-the-badge&labelColor=071b12)
 
 A simple, fast and lightweight game UID information API.
 
