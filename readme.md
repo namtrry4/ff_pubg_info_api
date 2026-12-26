@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🔵 Game UID API · Hacker README</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔵 Game UID Checker API · Hacker Theme</title>
   <style>
-    /* RESET & GLOBAL */
+    /* ===== RESET ===== */
     * {
       margin: 0;
       padding: 0;
@@ -13,68 +13,74 @@
       font-family: 'Fira Code', 'Courier New', Courier, monospace;
     }
 
+    /* ===== FULL PAGE HACKER BACKGROUND ===== */
     body {
-      background-color: #0a0c0e;
-      background-image: 
-        linear-gradient(45deg, rgba(0, 255, 255, 0.03) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(0, 255, 255, 0.03) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(0, 255, 255, 0.03) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(0, 255, 255, 0.03) 75%);
+      background-color: #05080a;
+      background-image:
+        linear-gradient(45deg, rgba(0, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 255, 255, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 255, 255, 0.04) 75%);
       background-size: 40px 40px;
       min-height: 100vh;
+      padding: 2rem 1rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-      position: relative;
+      justify-content: flex-start;
+      color: #b0ffff;
     }
 
-    /* HACKER BORDER / FRAME */
+    /* ===== HACKER FRAME ===== */
     .hacker-frame {
-      position: relative;
       width: 100%;
-      max-width: 1200px;
-      background: #0f1215;
+      max-width: 1100px;
+      background: #0b0f12;
       border: 2px solid #00ffff;
-      box-shadow: 
-        0 0 10px #00ffff,
-        0 0 20px rgba(0, 255, 255, 0.5),
-        inset 0 0 20px rgba(0, 255, 255, 0.2);
       border-radius: 16px;
-      padding: 2rem 2rem 1.5rem;
-      transition: box-shadow 0.2s;
+      padding: 1.5rem;
+      box-shadow:
+        0 0 10px #00ffff,
+        0 0 25px rgba(0, 255, 255, 0.45),
+        inset 0 0 25px rgba(0, 255, 255, 0.15);
       animation: borderPulse 3s infinite alternate;
     }
 
     @keyframes borderPulse {
-      0% { box-shadow: 0 0 8px #00ffff, 0 0 18px rgba(0, 255, 255, 0.4), inset 0 0 12px rgba(0, 255, 255, 0.15); }
-      100% { box-shadow: 0 0 16px #00ffff, 0 0 36px #00ffffaa, inset 0 0 24px #00ffff55; }
+      0% {
+        box-shadow: 0 0 8px #00ffff, 0 0 18px rgba(0, 255, 255, 0.4),
+          inset 0 0 12px rgba(0, 255, 255, 0.15);
+      }
+      100% {
+        box-shadow: 0 0 18px #00ffff, 0 0 38px rgba(0, 255, 255, 0.75),
+          inset 0 0 24px rgba(0, 255, 255, 0.35);
+      }
     }
 
-    /* HEADER / FOOTER BARS (hacker style) */
-    .hacker-header, .hacker-footer {
+    /* ===== HEADER / FOOTER ===== */
+    .hacker-header,
+    .hacker-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.5rem 1rem;
-      background: #0a0e11;
-      border: 1px solid #00ffff60;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      background: #070b0e;
+      border: 1px solid #00ffff80;
       border-radius: 8px;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #00ffff;
-      text-shadow: 0 0 6px #00ffff;
-      box-shadow: 0 0 12px #00ffff30;
+      text-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff80;
+      box-shadow: 0 0 14px #00ffff40;
     }
 
     .hacker-footer {
-      margin-top: 2rem;
-      margin-bottom: 0;
+      margin-top: 1.5rem;
       justify-content: center;
-      gap: 1rem;
+      text-align: center;
     }
 
     .dot {
@@ -83,59 +89,71 @@
       height: 8px;
       border-radius: 50%;
       background: #00ffff;
-      box-shadow: 0 0 12px #00ffff;
-      margin-right: 8px;
+      box-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+      margin-right: 6px;
+      animation: blink 1.4s infinite;
     }
 
-    .prompt {
-      color: #00ffffdd;
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    /* MAIN CONTENT – neon blue overlay */
+    /* ===== NEON CONTENT ===== */
     .neon-content {
-      background: rgba(0, 20, 30, 0.75);
-      backdrop-filter: blur(3px);
+      margin-top: 1.5rem;
+      background: rgba(0, 20, 30, 0.72);
       border: 1px solid #00ffff80;
       border-radius: 12px;
-      padding: 2rem;
-      color: #b0ffff;
-      text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff80;
-      box-shadow: inset 0 0 30px #00ffff20, 0 0 20px #00ffff40;
-      font-size: 1rem;
+      padding: 1.5rem;
+      color: #c8ffff;
+      text-shadow: 0 0 4px #00ffff, 0 0 8px #00ffff80;
+      box-shadow: inset 0 0 30px #00ffff20, 0 0 18px #00ffff40;
       line-height: 1.6;
       overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
 
-    /* Make code block styled */
-    .neon-content code, .neon-content pre {
-      font-family: 'Fira Code', 'Courier New', monospace;
-      color: #d0ffff;
-      text-shadow: 0 0 6px #00ffff;
+    .neon-content h1,
+    .neon-content h2,
+    .neon-content h3 {
+      color: #ffffff;
+      text-shadow: 0 0 12px #00ffff, 0 0 28px #00ffff80;
+      margin: 1.4em 0 0.6em;
+      letter-spacing: 1px;
+      font-weight: 500;
     }
+
+    .neon-content h1 {
+      font-size: 1.9rem;
+      border-bottom: 1px solid #00ffff80;
+      padding-bottom: 0.3rem;
+    }
+    .neon-content h2 { font-size: 1.45rem; }
+    .neon-content h3 { font-size: 1.2rem; }
+
+    .neon-content p { margin: 0.7em 0; }
 
     .neon-content pre {
-      background: rgba(0, 30, 40, 0.7);
+      background: rgba(0, 30, 40, 0.8);
       padding: 1rem;
       border-radius: 8px;
       border-left: 4px solid #00ffff;
       margin: 1rem 0;
       overflow-x: auto;
+      color: #d0ffff;
+      text-shadow: 0 0 5px #00ffff;
+      font-size: 0.9rem;
     }
 
-    .neon-content h1, .neon-content h2, .neon-content h3 {
-      color: #ffffff;
-      text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
-      letter-spacing: 1px;
-      margin-top: 1.6em;
-      margin-bottom: 0.6em;
-      font-weight: 500;
+    .neon-content code {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #d0ffff;
+      text-shadow: 0 0 5px #00ffff;
     }
 
-    .neon-content h1 { font-size: 2rem; border-bottom: 1px solid #00ffff80; padding-bottom: 0.3rem; }
-    .neon-content h2 { font-size: 1.6rem; }
-    .neon-content h3 { font-size: 1.3rem; }
+    .neon-content pre code {
+      white-space: pre;
+    }
 
     .neon-content a {
       color: #00ffff;
@@ -147,18 +165,26 @@
       text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
     }
 
+    .neon-content ul,
+    .neon-content ol {
+      padding-left: 1.6rem;
+      margin: 0.8rem 0;
+    }
+
+    .neon-content li { margin: 0.3rem 0; }
+
     .neon-content table {
       border-collapse: collapse;
       width: 100%;
-      margin: 1.5rem 0;
+      margin: 1.2rem 0;
       border: 1px solid #00ffff60;
     }
 
-    .neon-content th, .neon-content td {
+    .neon-content th,
+    .neon-content td {
       border: 1px solid #00ffff60;
-      padding: 0.6rem 1rem;
+      padding: 0.55rem 0.9rem;
       text-align: left;
-      text-shadow: 0 0 4px #00ffff;
     }
 
     .neon-content th {
@@ -167,50 +193,39 @@
       font-weight: 500;
     }
 
-    .neon-content ul, .neon-content ol {
-      padding-left: 2rem;
-      margin: 0.8rem 0;
-    }
-
-    .neon-content li {
-      margin: 0.3rem 0;
-    }
-
-    /* scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      background: #0a0e11;
-    }
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; background: #070b0e; }
     ::-webkit-scrollbar-thumb {
       background: #00ffff;
       border-radius: 4px;
-      box-shadow: 0 0 12px #00ffff;
+      box-shadow: 0 0 10px #00ffff;
     }
 
-    /* small screens */
     @media (max-width: 700px) {
       .hacker-frame { padding: 1rem; }
-      .neon-content { padding: 1rem; font-size: 0.9rem; }
-      .hacker-header, .hacker-footer { font-size: 0.7rem; flex-wrap: wrap; }
+      .neon-content { padding: 1rem; font-size: 0.88rem; }
+      .hacker-header, .hacker-footer { font-size: 0.7rem; }
     }
   </style>
 </head>
 <body>
+
   <div class="hacker-frame">
-    <!-- HACKER HEADER -->
+
+    <!-- HEADER -->
     <div class="hacker-header">
       <span><span class="dot"></span> root@game-uid-api ~ #</span>
       <span>⚡ HACKER STYLE ⚡</span>
     </div>
 
-    <!-- NEON BLUE OVERLAY CONTENT -->
+    <!-- NEON CONTENT -->
     <div class="neon-content">
-      <!-- ⬇️ PASTE YOUR CONTENT HERE – WILL APPEAR WITH NEON BLUE GLOW ⬇️ -->
-      <h1>🔹 Game UID Checker API</h1>
+
+      <h1>🔵 Game UID Checker API</h1>
       <p><strong>Yes! We'll use your preferred structure with <code>check.py</code> in the root directory.</strong></p>
 
       <h2>1. Project structure</h2>
-      <pre><code>game-uid-api/
+<pre><code>game-uid-api/
 │
 ├── check.py
 │
@@ -219,7 +234,7 @@
 └── vercel.json</code></pre>
 
       <h2>2. <code>check.py</code></h2>
-      <pre><code>import re
+<pre><code>import re
 import requests
 from urllib.parse import unquote
 from fastapi import FastAPI, Query
@@ -341,8 +356,8 @@ def home():
         "message": "Game UID Checker API is running",
         "games": ["PUBG Mobile", "Free Fire"],
         "endpoints": {
-            "pubg": "/api/check?game=pubg&uid=51914163697",
-            "freefire": "/api/check?game=freefire&uid=18994388997"
+            "pubg": "/api/check?game=pubg&amp;uid=51914163697",
+            "freefire": "/api/check?game=freefire&amp;uid=18994388997"
         },
         "docs": "/docs"
     }
@@ -422,11 +437,11 @@ def check(
         )</code></pre>
 
       <h2>3. <code>requirements.txt</code></h2>
-      <pre><code>fastapi
+<pre><code>fastapi
 requests</code></pre>
 
       <h2>4. <code>vercel.json</code></h2>
-      <pre><code>{
+<pre><code>{
   "version": 2,
   "builds": [
     {
@@ -445,7 +460,7 @@ requests</code></pre>
       <h2>5. Deploy</h2>
       <ul>
         <li>Upload all three files to GitHub.</li>
-        <li>Open <a href="https://vercel.com/new" target="_blank">Vercel New Project</a>.</li>
+        <li>Open <a href="https://vercel.com/new" target="_blank" rel="noopener">Vercel New Project</a>.</li>
         <li>Import your GitHub repository.</li>
         <li>Select <strong>Other</strong> as the framework preset.</li>
         <li>Click Deploy.</li>
@@ -465,15 +480,17 @@ requests</code></pre>
       </table>
 
       <p><strong>Important:</strong> This setup uses FastAPI's <code>app</code> object in <code>check.py</code> as the Vercel Python entry point. The upstream services may impose restrictions or change their APIs.</p>
-      <!-- ⬆️ END OF CONTENT ⬆️ -->
+
     </div>
 
-    <!-- HACKER FOOTER -->
+    <!-- FOOTER -->
     <div class="hacker-footer">
       <span><span class="dot"></span> SYSTEM READY</span>
       <span>🔒 NEON BLUE OVERLAY</span>
       <span><span class="dot"></span> HACK THE PLANET</span>
     </div>
+
   </div>
+
 </body>
 </html>
