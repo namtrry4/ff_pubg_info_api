@@ -1,355 +1,479 @@
-<div align="center">❄️ GREEN FROST • GAME UID API
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔵 Game UID API · Hacker README</title>
+  <style>
+    /* RESET & GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    }
 
-🌧️ PUBG MOBILE + FREE FIRE PLAYER LOOKUP
+    body {
+      background-color: #0a0c0e;
+      background-image: 
+        linear-gradient(45deg, rgba(0, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 255, 255, 0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 255, 255, 0.03) 75%);
+      background-size: 40px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
 
-⚡ NEON GREEN • WINTER RAIN • FROST EDITION ⚡
+    /* HACKER BORDER / FRAME */
+    .hacker-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      background: #0f1215;
+      border: 2px solid #00ffff;
+      box-shadow: 
+        0 0 10px #00ffff,
+        0 0 20px rgba(0, 255, 255, 0.5),
+        inset 0 0 20px rgba(0, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem 2rem 1.5rem;
+      transition: box-shadow 0.2s;
+      animation: borderPulse 3s infinite alternate;
+    }
 
-Python(https://img.shields.io/badge/Python-3.12-39ff14?style=for-the-badge&logo=python&logoColor=39ff14&labelColor=071b12)
-FastAPI (https://img.shields.io/badge/FastAPI-API-39ff14?style=for-the-badge&logo=fastapi&logoColor=39ff14&labelColor=071b12)
-Vercel(https://img.shields.io/badge/Hosted_on-Vercel-39ff14?style=for-the-badge&logo=vercel&logoColor=39ff14&labelColor=071b12)
-License(https://img.shields.io/badge/License-MIT-39ff14?style=for-the-badge&labelColor=071b12)
+    @keyframes borderPulse {
+      0% { box-shadow: 0 0 8px #00ffff, 0 0 18px rgba(0, 255, 255, 0.4), inset 0 0 12px rgba(0, 255, 255, 0.15); }
+      100% { box-shadow: 0 0 16px #00ffff, 0 0 36px #00ffffaa, inset 0 0 24px #00ffff55; }
+    }
 
-A simple, fast and lightweight game UID information API.
+    /* HEADER / FOOTER BARS (hacker style) */
+    .hacker-header, .hacker-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background: #0a0e11;
+      border: 1px solid #00ffff60;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #00ffff;
+      text-shadow: 0 0 6px #00ffff;
+      box-shadow: 0 0 12px #00ffff30;
+    }
 
-" FEATURES " (#-features) • " INSTALLATION " (#-installation) • " DEPLOYMENT " (#-vercel-deployment) • " API USAGE " (#-api-endpoints)
+    .hacker-footer {
+      margin-top: 2rem;
+      margin-bottom: 0;
+      justify-content: center;
+      gap: 1rem;
+    }
 
----
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00ffff;
+      box-shadow: 0 0 12px #00ffff;
+      margin-right: 8px;
+    }
 
-🌨️ "LET IT RAIN • LET IT GLOW • LET IT GAME" 🌨️
+    .prompt {
+      color: #00ffffdd;
+    }
 
-</div>🌿 ABOUT PROJECT
+    /* MAIN CONTENT – neon blue overlay */
+    .neon-content {
+      background: rgba(0, 20, 30, 0.75);
+      backdrop-filter: blur(3px);
+      border: 1px solid #00ffff80;
+      border-radius: 12px;
+      padding: 2rem;
+      color: #b0ffff;
+      text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff80;
+      box-shadow: inset 0 0 30px #00ffff20, 0 0 20px #00ffff40;
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
 
-GREEN FROST GAME UID API is a Python-based REST API built with FastAPI.
+    /* Make code block styled */
+    .neon-content code, .neon-content pre {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #d0ffff;
+      text-shadow: 0 0 6px #00ffff;
+    }
 
-It allows users and developers to retrieve player information using a PUBG Mobile or Free Fire UID.
+    .neon-content pre {
+      background: rgba(0, 30, 40, 0.7);
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #00ffff;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
 
-🎮 Supported Games
+    .neon-content h1, .neon-content h2, .neon-content h3 {
+      color: #ffffff;
+      text-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+      letter-spacing: 1px;
+      margin-top: 1.6em;
+      margin-bottom: 0.6em;
+      font-weight: 500;
+    }
 
-Game| Support| Parameter
-PUBG Mobile| ✅ Active integration| "pubg"
-Free Fire| ✅ Active integration| "freefire"
+    .neon-content h1 { font-size: 2rem; border-bottom: 1px solid #00ffff80; padding-bottom: 0.3rem; }
+    .neon-content h2 { font-size: 1.6rem; }
+    .neon-content h3 { font-size: 1.3rem; }
 
-❄️ Features
+    .neon-content a {
+      color: #00ffff;
+      text-decoration: none;
+      border-bottom: 1px dotted #00ffff;
+    }
 
-- 🌿 PUBG Mobile player information lookup.
-- 💚 Free Fire player information lookup.
-- ⚡ Fast JSON responses.
-- 🌧️ REST API support.
-- 🔥 FastAPI framework.
-- ☁️ Vercel deployment support.
-- 📱 Android, Python and JavaScript compatible.
-- 📖 Interactive Swagger API documentation.
-- 🌐 CORS support.
+    .neon-content a:hover {
+      text-shadow: 0 0 12px #00ffff, 0 0 24px #00ffff;
+    }
 
----
+    .neon-content table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1.5rem 0;
+      border: 1px solid #00ffff60;
+    }
 
-📂 PROJECT STRUCTURE
+    .neon-content th, .neon-content td {
+      border: 1px solid #00ffff60;
+      padding: 0.6rem 1rem;
+      text-align: left;
+      text-shadow: 0 0 4px #00ffff;
+    }
 
-game-uid-api/
+    .neon-content th {
+      background: #00ffff15;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .neon-content ul, .neon-content ol {
+      padding-left: 2rem;
+      margin: 0.8rem 0;
+    }
+
+    .neon-content li {
+      margin: 0.3rem 0;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: #0a0e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00ffff;
+      border-radius: 4px;
+      box-shadow: 0 0 12px #00ffff;
+    }
+
+    /* small screens */
+    @media (max-width: 700px) {
+      .hacker-frame { padding: 1rem; }
+      .neon-content { padding: 1rem; font-size: 0.9rem; }
+      .hacker-header, .hacker-footer { font-size: 0.7rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hacker-frame">
+    <!-- HACKER HEADER -->
+    <div class="hacker-header">
+      <span><span class="dot"></span> root@game-uid-api ~ #</span>
+      <span>⚡ HACKER STYLE ⚡</span>
+    </div>
+
+    <!-- NEON BLUE OVERLAY CONTENT -->
+    <div class="neon-content">
+      <!-- ⬇️ PASTE YOUR CONTENT HERE – WILL APPEAR WITH NEON BLUE GLOW ⬇️ -->
+      <h1>🔹 Game UID Checker API</h1>
+      <p><strong>Yes! We'll use your preferred structure with <code>check.py</code> in the root directory.</strong></p>
+
+      <h2>1. Project structure</h2>
+      <pre><code>game-uid-api/
 │
 ├── check.py
 │
 ├── requirements.txt
 │
-└── vercel.json
+└── vercel.json</code></pre>
 
-File| Description
-"check.py"| Main Python API application
-"requirements.txt"| Required Python packages
-"vercel.json"| Vercel deployment configuration
-
----
-
-⚙️ REQUIREMENTS
-
-Before deploying, make sure you have:
-
-- A GitHub account.
-- A Vercel account.
-- Python 3.12 (for local testing).
-- Git (optional).
-
-📦 Python Dependencies
-
-Your "requirements.txt":
-
-fastapi
-requests
-
----
-
-🚀 INSTALLATION
-
-1. Clone Repository
-
-git clone https://github.com/YOUR-USERNAME/game-uid-api.git
-
-2. Enter Project Folder
-
-cd game-uid-api
-
-3. Install Dependencies
-
-pip install -r requirements.txt
-
-4. Run Locally
-
-uvicorn check:app --reload
-
-5. Open API
-
-http://127.0.0.1:8000
-
-Interactive documentation:
-
-http://127.0.0.1:8000/docs
-
----
-
-☁️ VERCEL DEPLOYMENT
-
-Host your API for free within Vercel's applicable usage limits.
-
-Step 1 — Upload to GitHub
-
-1. Open https://github.com
-2. Create a new repository.
-3. Name it "game-uid-api".
-4. Upload all three project files.
-5. Commit your changes.
-
-Step 2 — Open Vercel
-
-Visit:
-
-https://vercel.com/new
-
-1. Login with GitHub.
-2. Click Add New Project.
-3. Import your "game-uid-api" repository.
-4. Select Framework Preset: "Other".
-5. Leave the build and output settings at their defaults.
-
-Step 3 — Deploy
-
-Click:
-
-Deploy
-
-Wait for the deployment to finish.
-
-Step 4 — Get Your API Domain
-
-Example:
-
-https://game-uid-api.vercel.app
-
-Your API is now accessible through this domain.
-
----
-
-🌐 API ENDPOINTS
-
-🟢 1. PUBG MOBILE UID CHECK
-
-Method: "GET"
-
-Endpoint:
-
-/api/check?game=pubg&uid=51914163697
-
-Full URL:
-
-https://YOUR-DOMAIN.vercel.app/api/check?game=pubg&uid=51914163697
-
-Example Response:
-
-{
-  "success": true,
-  "result": {
-    "game": "PUBG Mobile",
-    "uid": "51914163697",
-    "valid": true,
-    "name": "PlayerName"
-  }
-}
-
-🟢 2. FREE FIRE UID CHECK
-
-Method: "GET"
-
-Endpoint:
-
-/api/check?game=freefire&uid=18994388997
-
-Full URL:
-
-https://YOUR-DOMAIN.vercel.app/api/check?game=freefire&uid=18994388997
-
-Example Response:
-
-{
-  "success": true,
-  "result": {
-    "game": "Free Fire",
-    "uid": "18994388997",
-    "valid": true,
-    "name": "PlayerName"
-  }
-}
-
-Player names and validity shown above are illustrative. Actual responses depend on the upstream services.
-
----
-
-🐍 PYTHON API CALL
-
-Use this code to call your deployed API.
-
+      <h2>2. <code>check.py</code></h2>
+      <pre><code>import re
 import requests
+from urllib.parse import unquote
+from fastapi import FastAPI, Query
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
-API_URL = "https://YOUR-DOMAIN.vercel.app/api/check"
+app = FastAPI(
+    title="Game UID Checker API",
+    version="1.0.0"
+)
 
-game = input("Select game (pubg/freefire): ").strip()
-uid = input("Enter Player UID: ").strip()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET"],
+    allow_headers=["*"]
+)
 
-params = {
-    "game": game,
-    "uid": uid
-}
+TIMEOUT = 20
 
-try:
-    response = requests.get(
-        API_URL,
-        params=params,
-        timeout=30
+USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"
+
+def pubg_check(uid):
+    base = "https://gamerhubstore.shop"
+    page_url = base + "/tools/pubg-mobile-id-checker"
+
+    session = requests.Session()
+
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept-Language": "en-US,en;q=0.9"
+    }
+
+    page = session.get(page_url, headers=headers, timeout=TIMEOUT)
+    page.raise_for_status()
+
+    match = re.search(
+        r'&lt;meta[^&gt;]+name=["\']csrf-token["\'][^&gt;]+content=["\']([^"\']+)',
+        page.text,
+        re.I
     )
 
-    print("Status:", response.status_code)
-    print(response.json())
+    csrf = match.group(1) if match else None
 
-except requests.RequestException as e:
-    print("API Error:", e)
+    if not csrf:
+        token = session.cookies.get("XSRF-TOKEN")
+        if token:
+            csrf = unquote(token)
 
----
+    if not csrf:
+        raise ValueError("CSRF token not found")
 
-🟨 JAVASCRIPT API CALL
-
-async function checkPlayer(game, uid) {
-
-    const API = "https://YOUR-DOMAIN.vercel.app/api/check";
-
-    const params = new URLSearchParams({
-        game: game,
-        uid: uid
-    });
-
-    try {
-        const response = await fetch(`${API}?${params}`);
-
-        const data = await response.json();
-
-        console.log(data);
-
-        return data;
-
-    } catch (error) {
-        console.error("API Error:", error);
+    api_headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Origin": base,
+        "Referer": page_url,
+        "X-Requested-With": "XMLHttpRequest",
+        "X-CSRF-TOKEN": csrf,
+        "User-Agent": USER_AGENT
     }
-}
 
-// PUBG
-checkPlayer("pubg", "51914163697");
+    response = session.post(
+        page_url + "/check",
+        headers=api_headers,
+        json={"input1": uid},
+        timeout=TIMEOUT
+    )
 
-// FREE FIRE
-checkPlayer("freefire", "18994388997");
+    response.raise_for_status()
+    data = response.json()
 
----
+    return {
+        "game": "PUBG Mobile",
+        "uid": uid,
+        "valid": data.get("valid"),
+        "name": data.get("name")
+    }
 
-📱 ANDROID / MOBILE API REQUEST
+def freefire_check(uid):
+    url = "https://rosgayshop.com/ff-check.php"
 
-You can call the API from:
+    headers = {
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0",
+        "Referer": "https://rosgayshop.com/direct-topup/details/free-fire-diamond-top-up"
+    }
 
-- Android Java.
-- Kotlin.
-- Sketchware.
-- Kodular.
-- MIT App Inventor.
-- Flutter.
-- React Native.
+    response = requests.get(
+        url,
+        params={"uid": uid},
+        headers=headers,
+        timeout=TIMEOUT
+    )
 
-Example request URL:
+    response.raise_for_status()
+    data = response.json()
 
-https://YOUR-DOMAIN.vercel.app/api/check?game=pubg&uid=51914163697
+    if data.get("success") and not data.get("error"):
+        return {
+            "game": "Free Fire",
+            "uid": data.get("uid", uid),
+            "valid": True,
+            "name": data.get("name")
+        }
 
-Use an HTTP GET request and parse the returned JSON.
+    return {
+        "game": "Free Fire",
+        "uid": uid,
+        "valid": False,
+        "name": None,
+        "message": data.get("message", "Invalid UID")
+    }
 
----
+@app.get("/")
+def home():
+    return {
+        "success": True,
+        "message": "Game UID Checker API is running",
+        "games": ["PUBG Mobile", "Free Fire"],
+        "endpoints": {
+            "pubg": "/api/check?game=pubg&uid=51914163697",
+            "freefire": "/api/check?game=freefire&uid=18994388997"
+        },
+        "docs": "/docs"
+    }
 
-📖 API DOCUMENTATION
+@app.get("/api/check")
+def check(
+    game: str = Query(...),
+    uid: str = Query(...)
+):
+    game = game.strip().lower()
+    uid = uid.strip()
 
-FastAPI provides automatic interactive documentation.
+    if game not in ["pubg", "freefire"]:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "success": False,
+                "error": "Game must be pubg or freefire"
+            }
+        )
 
-Documentation| URL
-Swagger UI| "/docs"
-ReDoc| "/redoc"
-API Home| "/"
+    if not uid.isdigit() or not (5 &lt;= len(uid) &lt;= 20):
+        return JSONResponse(
+            status_code=400,
+            content={
+                "success": False,
+                "error": "Invalid UID"
+            }
+        )
 
-Example:
+    try:
+        result = (
+            pubg_check(uid)
+            if game == "pubg"
+            else freefire_check(uid)
+        )
 
-https://YOUR-DOMAIN.vercel.app/docs
+        return {
+            "success": True,
+            "result": result
+        }
 
-You can test both games directly through Swagger UI.
+    except requests.Timeout:
+        return JSONResponse(
+            status_code=504,
+            content={
+                "success": False,
+                "error": "Provider timeout"
+            }
+        )
 
----
+    except requests.RequestException:
+        return JSONResponse(
+            status_code=502,
+            content={
+                "success": False,
+                "error": "Provider connection failed"
+            }
+        )
 
-❌ ERROR RESPONSES
+    except ValueError as e:
+        return JSONResponse(
+            status_code=502,
+            content={
+                "success": False,
+                "error": str(e)
+            }
+        )
 
-Status| Meaning
-"400"| Invalid game or UID
-"502"| Upstream provider error
-"504"| Provider timeout
-"500"| Internal server error
-"200"| Request successfully processed
+    except Exception:
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "error": "Internal server error"
+            }
+        )</code></pre>
 
-Example invalid game response:
+      <h2>3. <code>requirements.txt</code></h2>
+      <pre><code>fastapi
+requests</code></pre>
 
-{
-  "success": false,
-  "error": "Game must be pubg or freefire"
-}
+      <h2>4. <code>vercel.json</code></h2>
+      <pre><code>{
+  "version": 2,
+  "builds": [
+    {
+      "src": "check.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "check.py"
+    }
+  ]
+}</code></pre>
 
----
+      <h2>5. Deploy</h2>
+      <ul>
+        <li>Upload all three files to GitHub.</li>
+        <li>Open <a href="https://vercel.com/new" target="_blank">Vercel New Project</a>.</li>
+        <li>Import your GitHub repository.</li>
+        <li>Select <strong>Other</strong> as the framework preset.</li>
+        <li>Click Deploy.</li>
+      </ul>
 
-🌧️ IMPORTANT NOTES
+      <h2>6. Live API URLs</h2>
+      <p>Replace <code>YOUR-DOMAIN</code> with your Vercel domain.</p>
+      <table>
+        <thead>
+          <tr><th>Game</th><th>API</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PUBG</td><td><code>/api/check?game=pubg&amp;uid=51914163697</code></td></tr>
+          <tr><td>Free Fire</td><td><code>/api/check?game=freefire&amp;uid=18994388997</code></td></tr>
+          <tr><td>Documentation</td><td><code>/docs</code></td></tr>
+        </tbody>
+      </table>
 
-1. This API depends on third-party game lookup services.
-2. If an upstream provider changes its API, the integration may stop working.
-3. Vercel execution time and usage limits apply.
-4. Do not abuse the API or overload upstream services.
-5. Add API-key authentication and rate limiting before making the service public.
-6. Only use the upstream services in accordance with their terms and permissions.
+      <p><strong>Important:</strong> This setup uses FastAPI's <code>app</code> object in <code>check.py</code> as the Vercel Python entry point. The upstream services may impose restrictions or change their APIs.</p>
+      <!-- ⬆️ END OF CONTENT ⬆️ -->
+    </div>
 
----
-
-💚 PROJECT DEVELOPER
-
-<div align="center">❄️ t.me/poisonxt API
-
-WINTER RAIN EDITION
-
-🌿 Built with Python & FastAPI
-
-⚡ Hosted on Vercel
-
-🌧️ Powered by JSON REST API
-
-THANK YOU FOR USING THIS PROJECT!
-
----
-
-"KEEP CODING • KEEP BUILDING • KEEP GLOWING"
-
-💚 ❄️ 🌧️ 💚
-
-</div>
+    <!-- HACKER FOOTER -->
+    <div class="hacker-footer">
+      <span><span class="dot"></span> SYSTEM READY</span>
+      <span>🔒 NEON BLUE OVERLAY</span>
+      <span><span class="dot"></span> HACK THE PLANET</span>
+    </div>
+  </div>
+</body>
+</html>
